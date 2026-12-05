@@ -41,6 +41,23 @@ still need the underlying toolchains for them to be useful:
 
 Neovim loads its config from `$XDG_CONFIG_HOME/nvim` (usually `~/.config/nvim`).
 
+### Quick start — one script
+
+The bundled `install.sh` installs the latest Neovim (≥ 0.11) plus every
+toolchain Mason needs (Go, Node/npm, Python, Rust+clippy, and a full C/C++
+toolchain — clang/gcc, cmake, clang-tidy, gdb/lldb) and the core tools
+(git, make, ripgrep, fd), installs the icon font, and pre-warms the plugins.
+Works on macOS (Homebrew) and Linux (apt/dnf/pacman).
+
+```bash
+./install.sh --link            # install everything + symlink repo to ~/.config/nvim
+./install.sh --with-flutter    # also install the Flutter/Dart SDK
+./install.sh --help            # all options
+```
+
+Then launch `nvim` — Mason finishes installing the language servers in the
+background. Prefer to wire things up by hand? Use one of the options below.
+
 ### Option A — use this folder directly
 
 ```bash
